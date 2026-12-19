@@ -21,9 +21,14 @@ public class FitxerContactesEntrada {
         nomfitxer = fitxer;
     }
 
-    public void obre() throws Exception {
+    // Mètodes privats obre i tanca. S'han d'invocar tots dos als altres mètodes.
+    private void obre() throws Exception {
         fr = new FileReader(nomfitxer);
         br = new BufferedReader(fr);
+    }
+    private void tanca() throws Exception {
+        br.close();
+        fr.close();
     }
     
     
@@ -62,11 +67,4 @@ public class FitxerContactesEntrada {
     /*private String llegeixCamp(char[] arrayLinia) {
         
     }*/
-    
-    public void tanca() throws Exception {
-        br.close();
-        fr.close();
-    }
-
-    
 }
