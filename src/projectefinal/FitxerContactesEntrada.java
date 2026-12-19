@@ -13,17 +13,24 @@ public class FitxerContactesEntrada {
     
     private FileReader fr;
     private BufferedReader br;
+    private String nomfitxer;
     /*private FileWriter fw;
     private BufferedWriter bw;*/
     
     public FitxerContactesEntrada(String fitxer) throws Exception {
-        
+        nomfitxer = fitxer;
         fr = new FileReader(fitxer);
         br = new BufferedReader(fr);
         
     }
     
-    public void toContact() throws Exception {
+    public void reobre() throws Exception {
+        fr = new FileReader(nomfitxer);
+        br = new BufferedReader(fr);
+    }
+    
+    
+    public Contacte toContact() throws Exception {
         char[] array = br.readLine().toCharArray();
         int i = 0;
         String llinatges = "";
@@ -49,12 +56,15 @@ public class FitxerContactesEntrada {
             mail += array[i++];
         }
         
-        System.out.println(llinatges);
-        System.out.println(nom);
-        System.out.println(numero);
-        System.out.println(mail);
+        Contacte contacte = new Contacte(llinatges, nom, numero, mail);
+        return contacte;
         
     }
+    
+    // Para el yo del futuro
+    /*private String llegeixCamp(char[] arrayLinia) {
+        
+    }*/
     
     public void tanca() throws Exception {
         br.close();
