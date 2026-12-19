@@ -19,12 +19,9 @@ public class FitxerContactesEntrada {
     
     public FitxerContactesEntrada(String fitxer) throws Exception {
         nomfitxer = fitxer;
-        fr = new FileReader(fitxer);
-        br = new BufferedReader(fr);
-        
     }
-    
-    public void reobre() throws Exception {
+
+    public void obre() throws Exception {
         fr = new FileReader(nomfitxer);
         br = new BufferedReader(fr);
     }
