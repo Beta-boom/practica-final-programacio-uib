@@ -30,25 +30,31 @@ public class ProjecteFinal {
         while (!sortir) {
             Interficie.titol("MENÚ PRINCIPAL");
             int seleccio = Interficie.menu(opcionsPrincipal);
-
             switch (seleccio) {
-                case 4:
-                    break;
                 case 0:
                     System.out.println("Implementació pendent");
                     break;
                 case 1:
-                    Contacte contacteAfegeix = Contacte.llegeix(); // Tal vegada hauria d'estar a Contacte com static
+                    Contacte contacteAfegeix = Contacte.llegeix();
                     f.afegeix(contacteAfegeix);
                     break;
                 case 2:
                     System.out.println("Implementació pendent");
+                    /* POSSIBLE IMPLEMENTACIÓ
+                    Contacte.cercaFitxer();
+                    
+                    o
+                    
+                    f.cercaContacte(Contacte.llegeixNom());
+                    */
                     break;
                 case 3:
                     System.out.println("Implementació pendent");
                     break;
-                default:
+                case 4:
                     sortir = true;
+                    break;
+                default:
                     break;
             }
         }

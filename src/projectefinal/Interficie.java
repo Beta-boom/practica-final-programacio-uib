@@ -81,7 +81,7 @@ public class Interficie {
             if (opcioArray.length == 1) { // Si l'usuari només ha introduït un caràcter.
                 opcio = opcioArray[0];
                 if (opcio == 's' || opcio == 'S') {
-                    return nOpcions;
+                    return nOpcions - 1;
                 } else if (opcio > 48 && opcio <= 57) { // Si és un nombre
                     int nOpcio = ((int) opcio) - 48;
                     if (nOpcio > 0 && nOpcio < nOpcions) {
