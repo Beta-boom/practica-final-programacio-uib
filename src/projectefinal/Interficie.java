@@ -42,14 +42,14 @@ public class Interficie {
     
     /**
      * Menú: mostra un menú per pantalla amb input per part de l'usuari. Combina amb Interficie.titol().
-     * @param opcions Un array ordenat d'String amb les opcions a mostrar per pantalla. A la darrera posició hi ha d'haver la opció "s" per sortir o tornar enrere.
+     * @param opcions Un array ordenat d'String amb les opcions a mostrar per pantalla. A la darrera posició hi ha d'haver la opció "s" per sortir o tornar enrere. Està preparat per a posar fins a 9 opcions.
      * @return Torna el nombre de posició de la opció a l'array donat per paràmetre. (e.g. si l'usuari selecciona la opció 3, el mètode torna 2).
      */
     public static int menu(String[] opcions) {
         int nOpcions = opcions.length;
         // Línies d'opcions
         for (int i = 0; i < (nOpcions - 1); i++) {
-            System.out.print("#   " + (i+1) + ". " + opcions[i]);
+            System.out.print("#   " + (i + 1) + ". " + opcions[i]);
             char[] caractersOpcio = opcions[i].toCharArray();
             for (int o = 0; o < (54 - caractersOpcio.length); o++) {
                 System.out.print(" ");
@@ -59,15 +59,16 @@ public class Interficie {
         // Línia de la darrera opció
         System.out.print("#   " + "s. " + opcions[nOpcions - 1]);
         for (int o = 0; o < 48; o++) {
-                System.out.print(" ");
-            }
+            System.out.print(" ");
+        }
         System.out.println("#");
-        
+
         for (int i = 0; i < 61; i++) {
             System.out.print("#");
         }
         System.out.println("#\n");
-        
+
+        char[] opcioArray;
         char opcio;
         while (true) { // Un poc cutre el while true.
             System.out.print("Introdueix l'opció desitjada (");
@@ -75,21 +76,27 @@ public class Interficie {
                 System.out.print(i + "|");
             }
             System.out.print("s): ");
-            opcio = LT.readChar(); // fer un botaEspai o botaIntro.
+            opcioArray = LT.readLineChar();
 
-            if (opcio == 's' || opcio == 'S') {
-                return nOpcions;
-            } else if (opcio > 48 && opcio <= 57) { // Si és un nombre
-                int nOpcio = ((int) opcio) - 48;
-                if (nOpcio > 0 && nOpcio < nOpcions) {
-                    return nOpcio - 1;
+            if (opcioArray.length == 1) { // Si l'usuari només ha introduït un caràcter.
+                opcio = opcioArray[0];
+                if (opcio == 's' || opcio == 'S') {
+                    return nOpcions;
+                } else if (opcio > 48 && opcio <= 57) { // Si és un nombre
+                    int nOpcio = ((int) opcio) - 48;
+                    if (nOpcio > 0 && nOpcio < nOpcions) {
+                        return nOpcio - 1;
+                    } else {
+                        System.out.println("Número invàlid");
+                    }
                 } else {
-                    System.out.println("Número invàlid");
+                    System.out.println("Selecció invàlida. S'ha seleccionat una lletra: '" + opcio + "'");
                 }
             } else {
-                System.out.println("Selecció invàlida. S'ha seleccionat una lletra: '" + opcio + "'");
+                System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + opcioArray.length + ").");
             }
-            opcio = LT.readChar(); // Així evitam que l'intro se'ns escurreixi. Solució cutre a l'espera d'una il·luminació divina. Falla si posam un caràcter invàlid, espai i intro.
         }
     }
+    
+    // MILLORA DE MODULARITAT: Es podria posar un selector d'opcions com a mètode separat.
 }
