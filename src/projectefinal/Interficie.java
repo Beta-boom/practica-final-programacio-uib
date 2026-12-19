@@ -67,25 +67,53 @@ public class Interficie {
             System.out.print("#");
         }
         System.out.println("#\n");
-
-        char[] opcioArray;
+        
+        return selector("Introdueix l'opció desitjada", nOpcions, true);
+    }
+    
+    /**
+     * Selector. Li fa una pregunta a l'usuari i li demana que contesti una opció.
+     * @param pregunta Pregunta que se li fa a l'usuari.
+     * @param nOpcions Pensat per emprar-se amb array.length. D'aquesta manera es correspondrà la opció amb la posició.
+     * @param sortir Determina si es mostrarà una opció s per sortir o tornar enrere.
+     * @return Torna la opció seleccionada manco 1. Si es decideix sortir es tornarà la "darrera posició de l'array".
+     */
+    public static int selector(String pregunta, int nOpcions, Boolean sortir) {
+        char[] input;
         char opcio;
         while (true) { // Un poc cutre el while true.
-            System.out.print("Introdueix l'opció desitjada (");
-            for (int i = 1; i < nOpcions; i++) {
-                System.out.print(i + "|");
+            System.out.print(pregunta + " (");
+            if (sortir) {
+                for (int i = 1; i < nOpcions; i++) {
+                    System.out.print(i + "|");
+                }
+                System.out.print("s): ");
+            } else {
+                for (int i = 1; i <= nOpcions; i++) {
+                    System.out.print(i);
+                    if (i != nOpcions) {
+                        System.out.print("|");
+                    } else {
+                        System.out.print("): ");
+                    }
+                }
             }
-            System.out.print("s): ");
-            opcioArray = LT.readLineChar();
+            
+            input = LT.readLineChar();
 
-            if (opcioArray.length == 1) { // Si l'usuari només ha introduït un caràcter.
-                opcio = opcioArray[0];
-                if (opcio == 's' || opcio == 'S') {
+            if (input.length == 1) { // Si l'usuari només ha introduït un caràcter.
+                opcio = input[0];
+                if (sortir && (opcio == 's' || opcio == 'S')) { // Si se pot sortir i s'ha triat sortir.
                     return nOpcions - 1;
                 } else if (opcio > 48 && opcio <= 57) { // Si és un nombre
-                    int nOpcio = ((int) opcio) - 48;
-                    if (nOpcio > 0 && nOpcio < nOpcions) {
-                        return nOpcio - 1;
+                    int opcioNum = ((int) opcio) - 48;
+                    if (opcioNum > 0 && opcioNum <= nOpcions) {
+                        if (!sortir || sortir && opcioNum != nOpcions) {
+                            return opcioNum - 1;
+                        } else {
+                            System.out.println("Número invàlid");
+                        }
+                            
                     } else {
                         System.out.println("Número invàlid");
                     }
@@ -93,10 +121,45 @@ public class Interficie {
                     System.out.println("Selecció invàlida. S'ha seleccionat una lletra: '" + opcio + "'");
                 }
             } else {
-                System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + opcioArray.length + ").");
+                System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + input.length + ").");
             }
-        }
+        }   
     }
     
-    // MILLORA DE MODULARITAT: Es podria posar un selector d'opcions com a mètode separat.
+    /**
+     * yesno. Fa una pregunta de sí o no.
+     * @param pregunta Pregunta de sí o no a fer a l'usuari.
+     * @return True si sí, false si no.
+     */
+    public static Boolean yesno(String pregunta) {
+        char[] input;
+        char lletra;
+        System.out.print(pregunta + " (s/n): ");
+        
+        input = LT.readLineChar();
+
+        while (true) {
+            
+            if (input.length == 1) { // Si l'usuari només ha introduït un caràcter.
+                lletra = input[0];
+                switch (lletra) {
+                    case 'y':
+                    case 'Y':
+                    case 's':
+                    case 'S':
+                    case '1':
+                        return true;
+                    case 'n':
+                    case 'N':
+                    case '0':
+                        return false;
+                    default:
+                        System.out.println("Selecció invàlida. S'ha escrit 's' o 'n'?");
+                        break;
+                }
+            } else {
+                System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + input.length + ").");
+            }
+        }   
+    }
 }
