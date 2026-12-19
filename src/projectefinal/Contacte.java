@@ -22,6 +22,16 @@ public class Contacte {
         this.mail = mail;
     }
     
+    public String[] dades() {
+        String[] array = new String[4];
+        array[0] = llinatge;
+        array[1] = nom;
+        array[2] = tel;
+        array[3] = mail;
+        
+        return array;
+    }
+    
     public static void consulta(Contacte[] array) {
         int i = 0;
         while (i < array.length) { // Afegir més condicions per no trobar contactes buits
