@@ -8,65 +8,54 @@ package projectefinal;
  *
  * @author josep
  */
-public class ProjecteFinal {
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void mostraMenu() {
-        // 1a línia
-        for (int i = 0; i < 61; i++) {
-            System.out.print("#");
-        }
-        System.out.println("#");
-        
-        // 2a línia
-        System.out.print("#   ");
-        System.out.println();
-    }
-    
-    
-    
-    
-    
-    /**
-     * 
-     * @param . Afegeix la string que descrigui la opció. 
-     */
-    
-    public static void mostraOpcio(String opcio) {
-        char[] lletres = opcio.toCharArray();
-        int espaisRestants = 0;
-        
-    }
-    
-    public static void main(String[] args) {
-        // TODO code application logic here
-        Interficie.titol("ANTONI OLIVER TOMÀS");
+public class ProjecteFinal {  
+    public static void main(String[] args) throws Exception {
         
         // Cream el menú principal
         
-        String[] opcions = new String[5];
-        opcions[0] = "Consultar tots els contactes";
-        opcions[1] = "Afegir un contacte nou";
-        opcions[2] = "Cercar un contacte";
-        opcions[3] = "Trobar contactes duplicats";
-        opcions[4] = "Sortir";
+        String[] opcionsPrincipal = new String[5];
+        opcionsPrincipal[0] = "Consultar tots els contactes";
+        opcionsPrincipal[1] = "Afegir un contacte nou";
+        opcionsPrincipal[2] = "Cercar un contacte";
+        opcionsPrincipal[3] = "Trobar contactes duplicats";
+        opcionsPrincipal[4] = "Sortir";
         
-        int seleccio = Interficie.menu(opcions);
+        // Configuram el Fitxer
         
-        Menu menuPrincipal = new Menu("Menú d'exemple", opcions);
-        menuPrincipal.mostra();
+        final String nomFitxer = "agenda.txt";
+        Fitxer f = new Fitxer(nomFitxer);
         
-        // Ja no és necessari, el propi subprograma ja ho fa per si mateix
-        if (seleccio == -1) {
-            System.out.println("ERROR EN LA SELECCIÓ: S'ha triat un caràcter invàlid");
-        } else if (seleccio == opcions.length) {
-            System.out.println("Has seleccionat " + seleccio + " (Segons l'array)");
-            System.out.println("S'ha triat la darrera opció.");
-        } else {
-            System.out.println("Has seleccionat " + seleccio + " (Segons l'array)");
+        // Aquí comença el programa de bon de veres.
+        Boolean sortir = false;
+        while (!sortir) {
+            Interficie.titol("MENÚ PRINCIPAL");
+            int seleccio = Interficie.menu(opcionsPrincipal);
+
+            switch (seleccio) {
+                case 4:
+                    break;
+                case 0:
+                    System.out.println("Implementació pendent");
+                    break;
+                case 1:
+                    Contacte contacteAfegeix = Contacte.llegeix(); // Tal vegada hauria d'estar a Contacte com static
+                    f.afegeix(contacteAfegeix);
+                    break;
+                case 2:
+                    System.out.println("Implementació pendent");
+                    break;
+                case 3:
+                    System.out.println("Implementació pendent");
+                    break;
+                default:
+                    sortir = true;
+                    break;
+            }
         }
+        
+        // Prova amb classe Menu. Probablement la deprecarem...
+        //Menu menuPrincipal = new Menu("MENÚ PRINCIPAL", opcionsPrincipal);
+        //menuPrincipal.mostra();
     }
     
 }
