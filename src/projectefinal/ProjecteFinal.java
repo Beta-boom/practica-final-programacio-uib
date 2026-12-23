@@ -92,7 +92,7 @@ public class ProjecteFinal {
                     System.out.print("\nIntrodueix el nom del fitxer a importar: ");
                     String fitxerImporta = LT.readLine();
                     Fitxer importa = new Fitxer(fitxerImporta);
-                    f.afegeix(importa.toContactArray()); // S'hauria de fer un afegeix amb Contacte[]
+                    f.afegeix(importa.toContactArray()); // S'haurien de gestionar errors com els fitxers invàlids o fitxers que no existeixin.
                     break;
                 case 5:
                     sortir = true;
