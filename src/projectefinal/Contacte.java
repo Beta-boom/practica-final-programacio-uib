@@ -18,6 +18,7 @@ public class Contacte {
     private String tel;         // Atribut 2
     private String mail;        // Atribut 3
 
+    // Constructor
     public Contacte(String llinatge, String nom, String tel, String mail) {
         this.llinatge = llinatge;
         this.nom = nom;
@@ -90,7 +91,8 @@ public class Contacte {
     
     public static void consulta(Contacte[] array) {
         int i = 0;
-        while (i < array.length) { // Afegir més condicions per no trobar contactes buits
+        while (i < array.length && !array[i].esBuit()) { // Afegir més condicions per no trobar contactes buits
+            System.out.println("#" + (i+1));
             array[i++].mostra();
         }
     }
