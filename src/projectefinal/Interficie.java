@@ -58,7 +58,8 @@ public class Interficie {
         }
         // Línia de la darrera opció
         System.out.print("#   " + "s. " + opcions[nOpcions - 1]);
-        for (int o = 0; o < 48; o++) {
+        char[] caractersSortir = opcions[nOpcions - 1].toCharArray();
+        for (int o = 0; o < (54 - caractersSortir.length); o++) {
             System.out.print(" ");
         }
         System.out.println("#");
@@ -138,7 +139,7 @@ public class Interficie {
         
         input = LT.readLineChar();
 
-        while (true) {
+        while (true) { // canviar el while true
             
             if (input.length == 1) { // Si l'usuari només ha introduït un caràcter.
                 lletra = input[0];
@@ -158,7 +159,13 @@ public class Interficie {
                         break;
                 }
             } else {
-                System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + input.length + ").");
+                if (input.length == 0) {
+                    System.out.println("Selecció nul·la. Introdueix un caràcter per seleccionar una opció.");
+                } else {
+                    System.out.println("Selecció invàlida. S'han introduït massa caràcters (" + input.length + ").");
+                } 
+                System.out.print(pregunta + " (s/n): ");
+                input = LT.readLineChar();
             }
         }   
     }
