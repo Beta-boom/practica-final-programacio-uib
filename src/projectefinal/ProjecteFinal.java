@@ -13,12 +13,21 @@ public class ProjecteFinal {
         
         // Cream el menú principal
         
-        String[] opcionsPrincipal = new String[5];
+        String[] opcionsPrincipal = new String[6];
         opcionsPrincipal[0] = "Consultar tots els contactes";
         opcionsPrincipal[1] = "Afegir un contacte nou";
         opcionsPrincipal[2] = "Cercar un contacte";
         opcionsPrincipal[3] = "Trobar contactes duplicats";
-        opcionsPrincipal[4] = "Sortir";
+        opcionsPrincipal[4] = "Importar un fitxer de contactes";
+        opcionsPrincipal[5] = "Sortir";
+        
+        // Cream el menú de contacte trobat
+        
+        String[] opcionsTrobat = new String[4];
+        opcionsTrobat[0] = "Consultar les dades del contacte";
+        opcionsTrobat[1] = "Modificar les dades del contacte";
+        opcionsTrobat[2] = "Esborrar el contacte";
+        opcionsTrobat[3] = "Tornar al menú anterior";
         
         // Configuram el Fitxer
         
@@ -27,16 +36,24 @@ public class ProjecteFinal {
         
         // Aquí comença el programa de bon de veres.
         Boolean sortir = false;
+        Boolean tornar;
         while (!sortir) {
+            tornar = false;
             Interficie.titol("MENÚ PRINCIPAL");
             int seleccio = Interficie.menu(opcionsPrincipal);
             switch (seleccio) {
                 case 0:
-                    System.out.println("Implementació pendent");
+                    Contacte.consulta(f.toContactArray());
                     break;
                 case 1:
-                    Contacte contacteAfegeix = Contacte.llegeix();
-                    f.afegeix(contacteAfegeix);
+                    Boolean afegit = false;
+                    while (!afegit) {
+                        Contacte contacteAfegeix = Contacte.llegeix();
+                        afegit = f.afegeix(contacteAfegeix);
+                        if (!afegit) {
+                            afegit = !Interficie.yesno("Vols tornar-ho a intentar?");
+                        }
+                    }
                     break;
                 case 2:
                     System.out.println("Implementació pendent");
@@ -47,11 +64,37 @@ public class ProjecteFinal {
                     
                     f.cercaContacte(Contacte.llegeixNom());
                     */
+                    while (!tornar) {
+                        Interficie.titol("QUÈ VOLS FER AMB EL CONTACTE CERCAT?");
+                        int seleccioSub = Interficie.menu(opcionsTrobat);
+                        switch (seleccioSub) {
+                            case 0:
+                                System.out.println("Implementació pendent");
+                                break;
+                            case 1:
+                                System.out.println("Implementació pendent");
+                                break;
+                            case 2:
+                                System.out.println("Implementació pendent");
+                                break;
+                            case 3:
+                                tornar = true;
+                                break;
+                        }
+                    }
                     break;
                 case 3:
                     System.out.println("Implementació pendent");
                     break;
                 case 4:
+                    Interficie.titol("IMPORTA UN FITXER DE CONTACTES");
+                    System.out.println("Recorda que el fitxer ha de pertànyer al directori del projecte\ni que ha de seguir el mateix format que " + nomFitxer);
+                    System.out.print("\nIntrodueix el nom del fitxer a importar: ");
+                    String fitxerImporta = LT.readLine();
+                    Fitxer importa = new Fitxer(fitxerImporta);
+                    f.afegeix(importa.toContactArray()); // S'hauria de fer un afegeix amb Contacte[]
+                    break;
+                case 5:
                     sortir = true;
                     break;
                 default:
