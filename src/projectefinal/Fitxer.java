@@ -14,6 +14,7 @@ public class Fitxer {
     final static char SALT = '\n'; // Íd.
     
     final static int MAX = 100; // S'han de fer comprovacions per evitar sortir-se del màxim.
+    final static int INCREMENT = 50;
     private String nomfitxer;
     
     private FileWriter fw;
@@ -45,13 +46,24 @@ public class Fitxer {
      *  MÈTODES D'ESCRIPTURA
      */
     
+    public void afegeix(Contacte[] contactes) throws Exception {
+        int i = 0;
+        while (i < contactes.length && contactes[i] != null && !contactes[i].esBuit() /*Aquesta darrera condició tal vegada sobra perquè ja la tenim en afegeix(Contacte)*/) {
+            this.afegeix(contactes[i++]);
+        }
+    }
+    
     /**
      * afegeix. Afegeix un contacte al Fitxer com a línia. No afegirà Contacte buits.
      * @param contacte Contacte a afegir
      * @throws Exception 
+     * @return Retorna true si s'ha completat amb èxit. Fals si no s'ha escrit res.
      */
-    public void afegeix(Contacte contacte) throws Exception {
-        if (!contacte.esBuit()) {
+    
+    // S'hauria de fer un mètode per comprovar que acabam amb un SALT i, de no ser-hi, afegir-lo per conservar el format del Fitxer
+    
+    public Boolean afegeix(Contacte contacte) throws Exception {
+            if (!contacte.esBuit()) {
             this.obreEscriu();
             String[] dades = contacte.dades();
             int i = 0;
@@ -60,10 +72,12 @@ public class Fitxer {
             }
             afegeixCamp(dades[i], true);
             this.tancaEscriu();
-        } else {
+            return true;
+            } else {
             System.out.println("\nERROR: No he pogut escriure el contacte. S'ha introduït un contacte buit o sense nom?\n");
+            return false;
         }
-        // IMPLEMENTAR UN "VOLS TORNAR A PROVAR?"
+        
     }
     
     /**
@@ -87,12 +101,12 @@ public class Fitxer {
     
     
     private void obreLect() throws Exception {
-        fw = new FileWriter(nomfitxer, true);
-        bw = new BufferedWriter(fw);
+        fr = new FileReader(nomfitxer);
+        br = new BufferedReader(fr);
     }
     private void tancaLect() throws Exception {
-        bw.close();
-        fw.close();
+        br.close();
+        fr.close();
     }
     
     /**
@@ -100,6 +114,8 @@ public class Fitxer {
      * @return Contacte, llegit del fitxer.
      * @throws Exception 
      */
+    
+    // Variable global per seguir el compte.
     private int o = 0;
     
     public Contacte toContact() throws Exception {
@@ -126,17 +142,45 @@ public class Fitxer {
         return camp;
     }
     
+    /**
+     * toContactArray. Extreu un array de Contacte del fitxer.
+     * @return Array amb Contactes. Conté un sentinella al final (Contacte buit, que es pot comprovar amb Contacte.esBuit())
+     * @throws Exception 
+     */
     public Contacte[] toContactArray() throws Exception {
         
         Contacte[] contactes = new Contacte[MAX];
         this.obreLect();
         
         int i = 0;
-        while (!contactes[i].esBuit() && i < contactes.length) {
-            contactes[i++] = this.toContact();
+        Contacte contacteActual = this.toContact();
+        while (!contacteActual.esBuit()) {
+            contactes[i++] = contacteActual;
+            contacteActual = this.toContact();
+            if (i == (contactes.length - 2)) { // -2 perquè hem de guardar lloc pel sentinella
+                contactes = ampliaArray(contactes);
+            }
         }
+        
+        // Afegim un contacte sentinella a l'array
+        
+        contactes[i] = new Contacte("","","","");
         
         this.tancaLect();
         return contactes;
     }
+    
+    private Contacte[] ampliaArray(Contacte[] arrayOriginal) {
+        Contacte[] arrayNou = new Contacte[arrayOriginal.length + INCREMENT];
+        
+        int i = 0;
+        Contacte contacte = arrayOriginal[i];
+        while (i < arrayOriginal.length && contacte != null && !contacte.esBuit()) { // Revisar aquestes condicions de cara a l'entrega
+            arrayNou[i++] = contacte;
+            contacte = arrayOriginal[i];
+        }
+        
+        arrayNou[i] = new Contacte("", "", "", "");
+        return arrayNou;
+     }
 }
